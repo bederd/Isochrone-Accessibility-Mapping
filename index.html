@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dinamik İzokron Haritası</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="control-panel">
+        <h1>İzokron Haritası</h1>
+        <div class="form-group">
+            <label for="mode-select">Ulaşım Modu:</label>
+            <select id="mode-select">
+                <option value="transit">Toplu Taşıma</option>
+                <option value="drive">Araç</option>
+                <option value="walk">Yaya</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="time-input">Maksimum Süre (Dakika):</label>
+            <input type="number" id="time-input" list="time-options" value="30" min="1" max="300" placeholder="Örn: 51">
+            <datalist id="time-options">
+                <option value="15"></option>
+                <option value="30"></option>
+                <option value="45"></option>
+                <option value="60"></option>
+            </datalist>
+        </div>
+        <button id="calculate-btn">İzokron Hesapla</button>
+        <div id="error-message" class="error hidden"></div>
+        <p class="instruction-text">🎯 <i>İpucu: Haritada merkezinizi değiştirmek için kırmızı iğneyi sürükleyin! Rota çizmek için haritaya tıklayın.</i></p>
+    </div>
+
+    <!-- Routing Instructions Panel -->
+    <div id="routing-panel" class="control-panel hidden" style="top:20px; right:20px; left:auto; max-height: 90vh; overflow-y: auto;">
+        <button id="close-routing-btn" style="width: auto; float: right; padding: 5px 10px; margin-top: 0; background-color: #e74c3c;">X</button>
+        <h2>Yol Tarifi</h2>
+        <div id="routing-summary" style="font-weight: bold; margin-bottom: 10px; color: #3498db;"></div>
+        <div id="routing-instructions"></div>
+    </div>
+    <div id="map"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="app.js"></script>
+</body>
+</html>

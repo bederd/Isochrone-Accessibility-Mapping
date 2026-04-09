@@ -1,0 +1,12 @@
+# OpenTripPlanner Server Data
+otp-server/*.jar
+otp-server/*.pbf
+otp-server/*.zip
+otp-server/*.obj
+otp-server/*.log
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
